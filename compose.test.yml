@@ -21,7 +21,7 @@ x-test-environment: &test-environment
 
 services:
   postgres:
-    image: postgres:16-alpine
+    build: ./docker/postgres
     environment:
       POSTGRES_DB: app_medica_verification
       POSTGRES_USER: app_medica

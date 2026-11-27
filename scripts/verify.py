@@ -318,7 +318,7 @@ COMMIT;""",
         try:
             self.command("Docker preflight", ["docker", "info", "--format", "{{.ServerVersion}}"], timeout=30)
             self.compose("Validate test configuration", "config", "-q")
-            self.compose("Build production code", "build", "backend", "frontend")
+            self.compose("Build production images", "build", "postgres", "backend", "frontend")
             keys = self.compose(
                 "Generate disposable VAPID keys",
                 "run",

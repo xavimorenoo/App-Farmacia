@@ -10,8 +10,8 @@ la base activa. No publiques credenciales ni la salida de docker compose config.
 Desde la raiz en CMD o PowerShell, con Docker Desktop abierto:
 
 ```text
-docker compose --env-file .env up -d postgres
-docker compose --env-file .env up -d --build --wait backend mcp frontend scheduler
+docker compose --env-file .env build --pull --no-cache postgres backend frontend
+docker compose --env-file .env up -d --wait postgres backend mcp frontend scheduler
 docker compose ps
 docker compose exec backend alembic current
 curl.exe --fail http://localhost:8080/health/live

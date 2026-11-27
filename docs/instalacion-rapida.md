@@ -25,7 +25,7 @@ En `.env`, pon el primero en `POSTGRES_PASSWORD` y el segundo en
 ## 2. Arrancar y crear el administrador
 
 ```sh
-docker compose --env-file .env build --pull backend frontend
+docker compose --env-file .env build --pull postgres backend frontend
 docker compose --env-file .env up -d --wait --wait-timeout 240 postgres backend mcp frontend scheduler
 docker compose --env-file .env exec backend python -m app.cli create-admin --email tu-correo@example.com --display-name "Administrador"
 ```

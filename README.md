@@ -57,11 +57,10 @@ retire esas publicaciones y env privado generado alli, nunca copiado del PC.
    `POSTGRES_PASSWORD` y `JWT_SECRET` por valores aleatorios privados. No
    sobrescribas un `.env` existente ni lo publiques. SMTP es necesario solo
    para recuperacion por correo; sin el siguen disponibles codigos de emergencia.
-3. Construye en secuencia y arranca. El backend aplica migraciones antes de servir:
+3. Construye las imágenes y arranca. El backend aplica las migraciones antes de servir.
 
 ```powershell
-docker compose --env-file .env build backend
-docker compose --env-file .env build frontend
+docker compose --env-file .env build --pull postgres backend frontend
 docker compose --env-file .env up -d --wait --wait-timeout 240 postgres backend mcp frontend scheduler
 ```
 
