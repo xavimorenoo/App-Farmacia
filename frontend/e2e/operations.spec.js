@@ -1,0 +1,20 @@
+import { expect, test } from '@playwright/test'
+
+test('production health and headers are generic; oversized JSON is rejected before registration', async ({ request }) => {
+  const live = await request.get('/health/live')
+  const ready = await request.get('/health/ready')
+  expect(live.status()).toBe(200)
+  expect(ready.status()).toBe(200)
+  expect(await ready.json()).toEqual({ status: 'ready' })
+  expect(ready.headers()['cache-control']).toBe('no-store')
+  expect(ready.headers()['x-request-id']).toMatch(/^[a-f0-9-]{36}$/)
+  const document = await request.get('/registro')
+  expect(document.headers()['content-security-policy']).toContain("frame-ancestors 'none'")
+  expect(document.headers()['x-content-type-options']).toBe('nosniff')
+  expect(document.headers()['referrer-policy']).toBe('strict-origin-when-cross-origin')
+  expect(document.headers()['strict-transport-security']).toBeUndefined()
+  const oversized = await request.post('/api/auth/register', { data: 'Synthetic-data-'.repeat(25000), headers: { 'Content-Type': 'application/json' } })
+  expect(oversized.status()).toBe(413)
+  expect(oversized.headers()['cache-control']).toBe('no-store')
+  expect(await oversized.json()).toEqual({ detail: 'La solicitud supera el tamano permitido.' })
+})

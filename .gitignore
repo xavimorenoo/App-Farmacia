@@ -1,0 +1,60 @@
+# Environment files
+.env
+.env.*
+!.env.example
+.envrc
+
+# Private keys and database copies
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+backups/
+
+# Python
+__pycache__/
+*.py[codz]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+backend/tessdata/*.traineddata
+backend/**/tessdata/*.traineddata
+*.egg-info/
+build/
+dist/
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.tmp/
+frontend/test-results/
+frontend/playwright-report/
+
+# Local tooling
+/.tmp/
+/.agents/
+/.codex/
+/.aws/
+/skills-lock.json
+.cache/
+Microsoft/
+.DS_Store
+Thumbs.db

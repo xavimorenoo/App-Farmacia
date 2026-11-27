@@ -1,0 +1,162 @@
+name: app-medica
+
+x-service-logging: &service-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend-environment: &backend-environment
+  APP_ENV: production
+  DATABASE_URL: postgresql+asyncpg://app_medica:${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-app_medica}
+  ALLOW_IN_MEMORY_REPOSITORY: "false"
+  AUTO_CREATE_TABLES: "false"
+  JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET in .env}
+  ACCESS_TOKEN_MINUTES: "15"
+  REFRESH_TOKEN_DAYS: "30"
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-true}
+  DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Europe/Madrid}
+  FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8080}
+  CIMA_BASE_URL: ${CIMA_BASE_URL:-https://cima.aemps.es/cima/rest}
+  CIMA_TIMEOUT_SECONDS: ${CIMA_TIMEOUT_SECONDS:-15}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+  MCP_INTERNAL_URL: http://mcp:8002/mcp
+  VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+  VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+  VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@localhost}
+  NOTIFICATION_POLL_SECONDS: ${NOTIFICATION_POLL_SECONDS:-60}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-5}
+  DB_POOL_TIMEOUT_SECONDS: ${DB_POOL_TIMEOUT_SECONDS:-5}
+  DB_COMMAND_TIMEOUT_SECONDS: ${DB_COMMAND_TIMEOUT_SECONDS:-30}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *service-logging
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app_medica}
+      POSTGRES_USER: app_medica
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_medica -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  adminer:
+    image: adminer:latest
+    profiles: ["tools"]
+    restart: unless-stopped
+    logging: *service-logging
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8081}:8080"
+
+  backend:
+    image: app-medica-backend:local
+    build: ./backend
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    logging: *service-logging
+    command: >-
+      sh -c "python -m app.operations migrate &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port 8001 --no-access-log --timeout-graceful-shutdown 30 --limit-concurrency 32"
+    environment:
+      <<: *backend-environment
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-App Medica}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      SMTP_TIMEOUT_SECONDS: ${SMTP_TIMEOUT_SECONDS:-10}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8001"
+    expose:
+      - "8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health/ready', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  mcp:
+    image: app-medica-backend:local
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    logging: *service-logging
+    command: uvicorn app.mcp_app:app --host 0.0.0.0 --port 8002 --no-access-log --timeout-graceful-shutdown 30 --limit-concurrency 32
+    environment: *backend-environment
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      backend:
+        condition: service_healthy
+    expose:
+      - "8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health/ready', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+
+  scheduler:
+    image: app-medica-backend:local
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    logging: *service-logging
+    command: python -m app.workers.notification_worker
+    environment: *backend-environment
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.workers.health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    logging: *service-logging
+    environment:
+      APP_HSTS_HEADER: ${APP_HSTS_HEADER:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres_data:

@@ -1,0 +1,20 @@
+target-version = "py312"
+line-length = 120
+required-version = "==0.17.3"
+include = ["backend/**/*.py", "scripts/**/*.py"]
+extend-exclude = [
+    "backend/.venv*",
+    "backend/backend",
+    "backend/alembic/versions/20260720_0001_initial.py",
+    "backend/alembic/versions/20260720_0002_email_password_reset.py",
+    "backend/alembic/versions/20260916_0003_treatment_uow_indexes.py",
+    "backend/alembic/versions/20261012_0004_prescription_retention_index.py",
+    "backend/alembic/versions/20261016_0005_notification_delivery_leases.py",
+    "backend/alembic/versions/20261019_0006_auth_sessions_privacy.py",
+]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[format]
+line-ending = "lf"

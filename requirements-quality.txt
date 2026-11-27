@@ -1,0 +1,2 @@
+# Development/CI tools only; not copied into the production image.
+ruff==0.17.3

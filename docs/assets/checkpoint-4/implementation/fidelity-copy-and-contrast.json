@@ -1,0 +1,400 @@
+{
+  "auditedAt": "2026-10-10T10:02:10.171Z",
+  "copyComparison": [
+    {
+      "route": "hoy",
+      "width": 1440,
+      "heading": "Hoy",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "medicamentos",
+      "width": 1440,
+      "heading": "Medicamentos",
+      "onlyInReference": [
+        "Comercialización\nTodos\nComercializados",
+        "Resultados",
+        "MEDICAMENTO DE PRUEBA 1",
+        "Ver detalle",
+        "MEDICAMENTO DE PRUEBA 2",
+        "Detalle",
+        "No hay documentos oficiales en estos datos de prueba.",
+        "Prospecto",
+        "Ficha técnica"
+      ],
+      "onlyInImplementation": [
+        "Comercializacion\nTodos\nComercializados\nNo comercializados",
+        "Empieza con una búsqueda",
+        "Por ejemplo, ibuprofeno. Los datos mostrados vendrán siempre de CIMA/AEMPS."
+      ]
+    },
+    {
+      "route": "recetas",
+      "width": 1440,
+      "heading": "Recetas",
+      "onlyInReference": [
+        "Revisar receta",
+        "Instrucciones"
+      ],
+      "onlyInImplementation": [
+        "Revisión recomendada",
+        "Texto de prueba con baja confianza. Revisa los campos.",
+        "Revisar antes de guardar"
+      ]
+    },
+    {
+      "route": "tratamientos",
+      "width": 1440,
+      "heading": "Tratamientos",
+      "onlyInReference": [
+        "Más acciones"
+      ],
+      "onlyInImplementation": [
+        "Nuevo tratamiento",
+        "Editar"
+      ]
+    },
+    {
+      "route": "tratamiento",
+      "width": 1440,
+      "heading": "Nuevo tratamiento",
+      "onlyInReference": [
+        "Dosis indicada",
+        "Añadir hora"
+      ],
+      "onlyInImplementation": [
+        "Dosis indicada\nEscribe la dosis de tu receta o la indicada por el profesional."
+      ]
+    },
+    {
+      "route": "calendario",
+      "width": 1440,
+      "heading": "Calendario",
+      "onlyInReference": [
+        "Lun\n28",
+        "Mar\n29",
+        "Mié\n30",
+        "Jue\n1",
+        "Vie\n2",
+        "Sáb\n3",
+        "Dom\n4"
+      ],
+      "onlyInImplementation": [
+        "Sábado, 3 de octubre de 2026",
+        "lun\n28",
+        "mar\n29",
+        "mié\n30",
+        "jue\n1",
+        "vie\n2",
+        "sáb\n3",
+        "dom\n4",
+        "Dosis de prueba revisada"
+      ]
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 1440,
+      "heading": "Próximas tomas",
+      "onlyInReference": [
+        "Marcar tomada"
+      ],
+      "onlyInImplementation": [
+        "Dosis de prueba revisada",
+        "Tomada"
+      ]
+    },
+    {
+      "route": "asistente",
+      "width": 1440,
+      "heading": "Asistente",
+      "onlyInReference": [
+        "Pregunta al asistente"
+      ],
+      "onlyInImplementation": [
+        "Puedo consultar tus próximas tomas y la información oficial de CIMA/AEMPS. No puedo diagnosticar ni cambiar tu pauta."
+      ]
+    },
+    {
+      "route": "preferencias",
+      "width": 1440,
+      "heading": "Preferencias",
+      "onlyInReference": [
+        "Antelación del recordatorio\n10 minutos\nAl momento\n5 minutos\n15 minutos\n30 minutos",
+        "Instalar App Médica"
+      ],
+      "onlyInImplementation": [
+        "Antelación del recordatorio\nAl momento\n5 minutos\n10 minutos\n15 minutos\n30 minutos"
+      ]
+    },
+    {
+      "route": "mas",
+      "width": 1440,
+      "heading": "Más opciones",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "login",
+      "width": 1440,
+      "heading": "Iniciar sesión",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "registro",
+      "width": 1440,
+      "heading": "Crear cuenta",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "recuperar",
+      "width": 1440,
+      "heading": "Recuperar acceso",
+      "onlyInReference": [
+        "Tu espacio privado en App Médica"
+      ],
+      "onlyInImplementation": [
+        "Recibe un código temporal en tu correo.",
+        "Usar código de emergencia"
+      ]
+    },
+    {
+      "route": "hoy",
+      "width": 390,
+      "heading": "Hoy",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "medicamentos",
+      "width": 390,
+      "heading": "Medicamentos",
+      "onlyInReference": [
+        "Comercialización\nTodos\nComercializados",
+        "Resultados",
+        "MEDICAMENTO DE PRUEBA 1",
+        "Ver detalle"
+      ],
+      "onlyInImplementation": [
+        "Comercializacion\nTodos\nComercializados\nNo comercializados",
+        "Empieza con una búsqueda",
+        "Por ejemplo, ibuprofeno. Los datos mostrados vendrán siempre de CIMA/AEMPS."
+      ]
+    },
+    {
+      "route": "recetas",
+      "width": 390,
+      "heading": "Recetas",
+      "onlyInReference": [
+        "Revisar receta",
+        "Nombre del medicamento",
+        "Dosis"
+      ],
+      "onlyInImplementation": [
+        "Revisión recomendada",
+        "Texto de prueba con baja confianza. Revisa los campos.",
+        "Revisar antes de guardar"
+      ]
+    },
+    {
+      "route": "tratamientos",
+      "width": 390,
+      "heading": "Tratamientos",
+      "onlyInReference": [
+        "Más acciones"
+      ],
+      "onlyInImplementation": [
+        "Nuevo tratamiento",
+        "Editar"
+      ]
+    },
+    {
+      "route": "tratamiento",
+      "width": 390,
+      "heading": "Nuevo tratamiento",
+      "onlyInReference": [
+        "Dosis indicada",
+        "Fecha de inicio"
+      ],
+      "onlyInImplementation": [
+        "Dosis indicada\nEscribe la dosis de tu receta o la indicada por el profesional."
+      ]
+    },
+    {
+      "route": "calendario",
+      "width": 390,
+      "heading": "Calendario",
+      "onlyInReference": [
+        "Lun\n28",
+        "Mar\n29",
+        "Mié\n30",
+        "Jue\n1",
+        "Vie\n2",
+        "Sáb\n3",
+        "Dom\n4"
+      ],
+      "onlyInImplementation": [
+        "Sábado, 3 de octubre de 2026",
+        "lun\n28",
+        "mar\n29",
+        "mié\n30",
+        "jue\n1",
+        "vie\n2",
+        "sáb\n3",
+        "dom\n4",
+        "Dosis de prueba revisada"
+      ]
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 390,
+      "heading": "Próximas tomas",
+      "onlyInReference": [
+        "Marcar tomada"
+      ],
+      "onlyInImplementation": [
+        "Dosis de prueba revisada",
+        "Tomada"
+      ]
+    },
+    {
+      "route": "asistente",
+      "width": 390,
+      "heading": "Asistente",
+      "onlyInReference": [
+        "Pregunta al asistente"
+      ],
+      "onlyInImplementation": [
+        "Puedo consultar tus próximas tomas y la información oficial de CIMA/AEMPS. No puedo diagnosticar ni cambiar tu pauta."
+      ]
+    },
+    {
+      "route": "preferencias",
+      "width": 390,
+      "heading": "Preferencias",
+      "onlyInReference": [
+        "Antelación del recordatorio\n10 minutos\nAl momento\n5 minutos\n15 minutos\n30 minutos"
+      ],
+      "onlyInImplementation": [
+        "Antelación del recordatorio\nAl momento\n5 minutos\n10 minutos\n15 minutos\n30 minutos"
+      ]
+    },
+    {
+      "route": "mas",
+      "width": 390,
+      "heading": "Más opciones",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "login",
+      "width": 390,
+      "heading": "Iniciar sesión",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "registro",
+      "width": 390,
+      "heading": "Crear cuenta",
+      "onlyInReference": [],
+      "onlyInImplementation": []
+    },
+    {
+      "route": "recuperar",
+      "width": 390,
+      "heading": "Recuperar acceso",
+      "onlyInReference": [
+        "Tu espacio privado en App Médica"
+      ],
+      "onlyInImplementation": [
+        "Recibe un código temporal en tu correo.",
+        "Usar código de emergencia"
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "name": "Texto / fondo",
+      "foreground": "#22313d",
+      "background": "#f5f8fa",
+      "ratio": 12.5,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Secundario / fondo",
+      "foreground": "#526371",
+      "background": "#f5f8fa",
+      "ratio": 5.82,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Secundario / blanco",
+      "foreground": "#526371",
+      "background": "#ffffff",
+      "ratio": 6.21,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Enlace / blanco",
+      "foreground": "#087c89",
+      "background": "#ffffff",
+      "ratio": 4.94,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Enlace / fondo",
+      "foreground": "#087c89",
+      "background": "#f5f8fa",
+      "ratio": 4.63,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Boton primario",
+      "foreground": "#ffffff",
+      "background": "#087c89",
+      "ratio": 4.94,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Tomada",
+      "foreground": "#16764b",
+      "background": "#eaf6ed",
+      "ratio": 5.07,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Pendiente",
+      "foreground": "#925600",
+      "background": "#fff4db",
+      "ratio": 5.41,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Atrasada",
+      "foreground": "#b42332",
+      "background": "#fff0f1",
+      "ratio": 5.88,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "name": "Borde de campo / blanco",
+      "foreground": "#8294a2",
+      "background": "#ffffff",
+      "ratio": 3.13,
+      "minimum": 3,
+      "passed": true
+    }
+  ]
+}

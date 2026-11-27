@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="App Medica">
+  <rect width="512" height="512" fill="#087f8c"/>
+  <path d="M256 390C217 358 126 288 126 202c0-53 39-87 84-87 27 0 47 13 62 34 16-21 35-34 62-34 45 0 84 34 84 87 0 86-91 156-162 188Z" fill="#fff"/>
+  <path d="M236 170h40v60h60v40h-60v60h-40v-60h-60v-40h60z" fill="#087f8c"/>
+</svg>

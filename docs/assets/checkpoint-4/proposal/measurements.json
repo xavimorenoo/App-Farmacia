@@ -1,0 +1,1293 @@
+{
+  "widths": [
+    1440,
+    1280,
+    1024,
+    768,
+    430,
+    390,
+    360
+  ],
+  "measurements": [
+    {
+      "route": "hoy",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 730.96875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 745.359375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 836,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 329.796875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 835.78125,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 818.9375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 384.578125,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 729.40625,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 810.96875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 539.375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 538,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 629,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 447,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "hoy",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 730.96875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 745.359375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 836,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 329.796875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 835.78125,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 818.9375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 384.578125,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 729.40625,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 810.96875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 539.375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 538,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 629,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 447,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "hoy",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 730.96875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 769.359375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 836,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 329.796875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 835.78125,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 818.9375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 384.578125,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 729.40625,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 810.96875,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 539.375,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 537,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 628,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 446,
+        "limit": 900
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "hoy",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 719.953125,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 719.328125,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 740,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 463.59375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 739.78125,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 722.9375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 367.578125,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 681.40625,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 714.96875,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 522.375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 534,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 625,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 443,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "hoy",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 720.28125,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 719.296875,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 740,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 524.59375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 684.15625,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 722.9375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 411.578125,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 685.40625,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 714.9375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 534.375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 510,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 601,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 419,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "hoy",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 719.84375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 719.296875,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 740,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 552.59375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 683.75,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 722.5,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 433.96875,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 685.40625,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 714.9375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 534.375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 510,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 601,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 419,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "hoy",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Abrir asistenteCalendario e información oficial",
+        "bottom": 719.84375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "medicamentos",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Ficha técnica",
+        "bottom": 719.265625,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recetas",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Confirmar y guardar",
+        "bottom": 740,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamientos",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Más acciones",
+        "bottom": 552.59375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "tratamiento",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Crear tratamiento",
+        "bottom": 683.75,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "calendario",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 722.5,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "proximas-tomas",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Omitir",
+        "bottom": 433.96875,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "asistente",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "submit",
+        "bottom": 685.40625,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "preferencias",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Generar nuevos códigos",
+        "bottom": 714.9375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "mas",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Cerrar sesión",
+        "bottom": 534.375,
+        "limit": 772
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "login",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 570,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "registro",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 661,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    },
+    {
+      "route": "recuperar",
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "controlsBelow44": [],
+      "missingImages": [],
+      "lastAction": {
+        "name": "Recuperar acceso",
+        "bottom": 479,
+        "limit": 844
+      },
+      "lastActionObscured": false
+    }
+  ],
+  "errors": [],
+  "keyboardFocus": {
+    "tag": "A",
+    "label": "App MédicaDatos CIMA/AEMPS",
+    "outline": "solid"
+  }
+}

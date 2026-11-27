@@ -1,0 +1,15 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+backups/
+node_modules
+test-results
+playwright-report
+dist
+.tmp
+npm-debug.log

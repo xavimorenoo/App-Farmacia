@@ -1,0 +1,111 @@
+# Standalone verification stack. Never merge with docker-compose.yml.
+x-test-environment: &test-environment
+  APP_ENV: production
+  DATABASE_URL: postgresql+asyncpg://app_medica:${TEST_POSTGRES_PASSWORD:?Use scripts/verify.py}@postgres:5432/app_medica_verification
+  ALLOW_IN_MEMORY_REPOSITORY: "false"
+  AUTO_CREATE_TABLES: "false"
+  JWT_SECRET: ${TEST_JWT_SECRET:?Use scripts/verify.py}
+  COOKIE_SECURE: "false"
+  REGISTRATION_ENABLED: "true"
+  FRONTEND_ORIGIN: http://localhost:${TEST_APP_PORT:?Use scripts/verify.py}
+  DEFAULT_TIMEZONE: Europe/Madrid
+  CIMA_BASE_URL: https://cima.aemps.es/cima/rest
+  CIMA_TIMEOUT_SECONDS: "15"
+  OLLAMA_BASE_URL: ${TEST_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  OLLAMA_MODEL: ${TEST_OLLAMA_MODEL:-qwen3:8b}
+  MCP_INTERNAL_URL: http://mcp:8002/mcp
+  VAPID_PUBLIC_KEY: ${TEST_VAPID_PUBLIC_KEY:-}
+  VAPID_PRIVATE_KEY: ${TEST_VAPID_PRIVATE_KEY:-}
+  VAPID_SUBJECT: mailto:verification@example.invalid
+  PYTHONPYCACHEPREFIX: /tmp/verification-pycache
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: app_medica_verification
+      POSTGRES_USER: app_medica
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:?Use scripts/verify.py}
+    tmpfs:
+      - /var/lib/postgresql/data:rw,size=536870912
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U app_medica -d app_medica_verification]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  backend:
+    image: ${COMPOSE_PROJECT_NAME:?Use scripts/verify.py}-backend:local
+    build:
+      context: ./backend
+      target: verification
+    command: >-
+      sh -c "python -m app.operations migrate &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port 8001 --no-access-log --timeout-graceful-shutdown 30 --limit-concurrency 32"
+    init: true
+    stop_grace_period: 45s
+    environment: *test-environment
+    volumes:
+      - ./backend/tests:/app/tests:ro
+      - ./backend/pytest.ini:/app/pytest.ini:ro
+      - ./scripts:/verification-scripts:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8001/health/ready', timeout=4)"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+
+  mcp:
+    image: ${COMPOSE_PROJECT_NAME:?Use scripts/verify.py}-backend:local
+    command: uvicorn app.mcp_app:app --host 0.0.0.0 --port 8002 --no-access-log
+    init: true
+    stop_grace_period: 45s
+    environment: *test-environment
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8002/health/ready', timeout=4)"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+
+  frontend:
+    image: ${COMPOSE_PROJECT_NAME:?Use scripts/verify.py}-frontend:local
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${TEST_APP_PORT:?Use scripts/verify.py}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, --quiet, --tries=1, --spider, http://127.0.0.1:8080/]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+
+  scheduler:
+    image: ${COMPOSE_PROJECT_NAME:?Use scripts/verify.py}-backend:local
+    profiles: [operations]
+    command: python -m app.workers.notification_worker
+    init: true
+    stop_grace_period: 45s
+    environment:
+      <<: *test-environment
+      VAPID_PUBLIC_KEY: ""
+      VAPID_PRIVATE_KEY: ""
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -m, app.workers.health]
+      interval: 2s
+      timeout: 5s
+      retries: 20
