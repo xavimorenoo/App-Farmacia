@@ -34,6 +34,7 @@ MAX_RENDER_PIXELS = 8_000_000
 OCR_BUDGET_SECONDS = 60
 TESSERACT_PAGE_TIMEOUT = 15
 SUPPORTED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/tiff", "image/bmp"}
+SUPPORTED_IMAGE_FORMATS = ("JPEG", "PNG", "WEBP", "TIFF", "BMP")
 LOCAL_TESSDATA_DIR = Path(__file__).resolve().parents[2] / "tessdata"
 WINDOWS_TESSERACT_EXE = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
 _slots = threading.BoundedSemaphore(2)
@@ -182,7 +183,7 @@ def _load_images(content: bytes, content_type: str | None) -> list[Image.Image]:
 
 def _load_image(content: bytes) -> Image.Image:
     try:
-        with Image.open(BytesIO(content)) as image:
+        with Image.open(BytesIO(content), formats=SUPPORTED_IMAGE_FORMATS) as image:
             if image.width * image.height > MAX_IMAGE_PIXELS:
                 raise OcrServiceError("La imagen tiene demasiados pixeles. Reduce su resolucion antes de subirla.")
             if getattr(image, "n_frames", 1) > 1:

@@ -11,12 +11,23 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.repositories.registry import memory_auth_repository
 from app.api import auth as auth_api
+from app.api import dependencies
 from app.core.config import get_settings
 from app.core.security import decode_token, hash_secret
 from test_auth_and_isolation import _treatment_payload
 
 
 PASSWORD = "Clave-sintetica-123"
+
+
+@pytest.mark.parametrize(
+    "configuration",
+    [{"database_url": "postgresql://not-used"}, {"allow_in_memory_repository": False}],
+)
+def test_legacy_test_identity_requires_an_isolated_memory_repository(monkeypatch, configuration):
+    settings = replace(get_settings(), **configuration)
+    monkeypatch.setattr(dependencies, "get_settings", lambda: settings)
+    assert TestClient(app).get("/api/auth/me").status_code == 401
 
 
 @pytest.fixture

@@ -113,6 +113,14 @@ def test_invalid_or_unsupported_files_are_controlled(content, content_type):
         ocr_service._scan_document(content, content_type)
 
 
+def test_allowed_mime_does_not_enable_a_gif_decoder():
+    content = BytesIO()
+    with Image.new("RGB", (16, 16), "white") as image:
+        image.save(content, format="GIF")
+    with pytest.raises(ocr_service.OcrServiceError, match="No se pudo leer la imagen"):
+        ocr_service._load_images(content.getvalue(), "image/png")
+
+
 def test_over_limit_pdf_is_rejected_without_partial_processing():
     with pytest.raises(ocr_service.OcrServiceError, match="entre 1 y 5"):
         ocr_service._load_pdf_images(pdf_bytes(6))

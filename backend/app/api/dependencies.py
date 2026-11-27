@@ -20,7 +20,8 @@ async def current_user(
     repository: AuthRepository = Depends(get_auth_repository),
 ) -> AuthUser:
     if credentials is None:
-        if get_settings().is_test:
+        settings = get_settings()
+        if settings.is_test and settings.allow_in_memory_repository and not settings.database_url:
             test_user = await repository.get_user("legacy-test-user")
             if test_user is None:
                 test_user = new_auth_user(
