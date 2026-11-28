@@ -49,7 +49,7 @@ Usa el primer valor como `POSTGRES_PASSWORD` y el segundo como `JWT_SECRET` en `
 - `backend/.env`: solo se usa al ejecutar FastAPI directamente desde `backend`; copia `backend/.env.example` y usa la misma contrasena en `DATABASE_URL`.
 - `frontend/.env`: solo se usa con `npm run dev`; deja `VITE_API_BASE_URL=` vacio para usar el proxy de Vite.
 
-Configuración del `.env` de Compose:
+Docker Compose lee estos ajustes de su archivo `.env`.
 
 - `POSTGRES_PASSWORD`: contrasena aleatoria larga de PostgreSQL.
 - `JWT_SECRET`: secreto aleatorio de al menos 32 caracteres. Cambiarlo invalida
