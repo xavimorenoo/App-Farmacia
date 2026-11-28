@@ -108,7 +108,7 @@ La aplicacion de Ollama suele iniciar el servicio en `http://localhost:11434`. S
 ollama serve
 ```
 
-Configura `OLLAMA_BASE_URL` con una dirección privada que solo necesite alcanzar el backend y mantén la API de Ollama fuera de Internet. Para usarlo en modo local, selecciona un modelo descargado y desactiva las funciones de nube de Ollama. El historial del chat se mantiene en memoria del navegador mientras la página está abierta. [Configuración de Ollama](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features)
+Configura `OLLAMA_BASE_URL` con una dirección privada que solo necesite alcanzar el backend y mantén la API de Ollama fuera de Internet. Para usarlo en modo local, selecciona un modelo descargado y desactiva las funciones de nube de Ollama. El historial del chat se mantiene en memoria del navegador mientras la página está abierta. [Configuración de Ollama](https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features)
 
 ## 4. Generar VAPID
 
