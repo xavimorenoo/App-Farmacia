@@ -1,5 +1,7 @@
 # App Farmacia
 
+**Español** · [English](README.en.md)
+
 App Farmacia es una aplicación web progresiva (PWA) para organizar tratamientos y tomas, revisar recetas y consultar información oficial de medicamentos. Puedes instalarla en el navegador del móvil o del ordenador y alojar tus datos en tu propio equipo o servidor.
 
 [Guía de instalación](docs/instalacion-rapida.md) · [Descargar la última versión](https://github.com/xavimorenoo/App-Farmacia/releases/latest)
