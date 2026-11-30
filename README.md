@@ -1,161 +1,84 @@
-# App Medica
+# App Farmacia
 
-PWA privada para organizar tratamientos y tomas, consultar informacion oficial de CIMA/AEMPS, revisar recetas mediante OCR local y conversar con un asistente Ollama de solo lectura.
+**Español** · [English](README.en.md)
 
-> App Medica no diagnostica, prescribe ni modifica pautas. Sigue siempre la pauta indicada por tu medico o farmaceutico.
+App Farmacia es una aplicación web progresiva (PWA) para organizar tratamientos y tomas, revisar recetas y consultar información oficial de medicamentos. Puedes instalarla en el navegador del móvil o del ordenador y alojar tus datos en tu propio equipo o servidor.
 
-Para montar tu propia instancia, sigue la [guía rápida de instalación](docs/instalacion-rapida.md).
+[Guía de instalación](docs/instalacion-rapida.md) · [Descargar la última versión](https://github.com/xavimorenoo/App-Farmacia/releases/latest)
 
-## Estado actual
+![Pantalla Hoy en escritorio, con la próxima toma, el resumen del día y los tratamientos activos](docs/assets/checkpoint-4/implementation/hoy-1440-viewport.png)
 
-Consulta las [versiones de App Farmacia en GitHub](https://github.com/xavimorenoo/App-Farmacia/releases).
-Los procedimientos de [pruebas](docs/testing.md) y
-[operación y recuperación](docs/operacion-y-recuperacion.md) explican cómo
-comprobar tu instalación, el acceso HTTPS, los avisos y las copias de seguridad.
+*Pantalla Hoy con datos ficticios.*
 
-## Funcionalidad
+<details>
+<summary>Ver una captura del escáner de recetas en móvil</summary>
 
-- Registro e inicio de sesion por correo, refresh rotatorio y recuperacion por email o codigos de emergencia.
-- Datos medicos aislados por usuario en PostgreSQL.
-- Busqueda y detalle de medicamentos desde CIMA/AEMPS, incluidos prospecto y ficha tecnica cuando existen.
-- Recetas por camara, imagen, PDF o entrada manual, con OCR Tesseract en espanol y revision obligatoria.
-- Tratamientos estructurados, generacion de dosis, pantalla Hoy, calendario y proximas tomas.
-- PWA instalable para escritorio y movil, con shell offline y cola cifrada de cambios tomada/omitida.
-- Web Push generico, sin medicamento, dosis ni identificadores en el aviso.
-- Asistente local Ollama con MCP de solo lectura y respuestas construidas a partir de evidencias, sin interpretacion clinica generada.
+<img src="docs/assets/checkpoint-4/implementation/recetas-ocr-390-viewport.png" width="320" alt="Pantalla de recetas en móvil, con opciones de cámara, archivo y entrada manual y un borrador ficticio pendiente de revisión">
 
-## Arquitectura local
+*Ejemplo ficticio de revisión de OCR.*
 
-```text
-Navegador / PWA
-      |
-      | HTTPS privado con Tailscale Serve (o localhost)
-      v
-Nginx :8080  --->  FastAPI :8001  ---> PostgreSQL
-                         |  \-----> CIMA/AEMPS
-                         |  \-----> Ollama nativo en Windows
-                         \--------> MCP interno :8002
+</details>
 
-Scheduler independiente ---> PostgreSQL ---> Web Push generico
+## Funcionalidades
+
+| Área | Qué puedes hacer |
+| --- | --- |
+| **Tratamientos** | Añade una pauta confirmada, con horarios y fechas. Puedes ajustar, pausar o finalizar el tratamiento y gestionar las tomas futuras. |
+| **Agenda y calendario** | Consulta qué toca hoy, revisa próximas tomas y marca cada dosis como tomada u omitida. |
+| **Recetas y OCR** | Usa la cámara, sube una imagen o PDF, o introduce los datos a mano. El OCR en español prepara un borrador que revisas antes de guardarlo. |
+| **Medicamentos** | Busca en el catálogo oficial de CIMA/AEMPS. Abre el prospecto y la ficha técnica cuando estén disponibles. |
+| **PWA y sincronización** | Instala la app desde el navegador. Consulta la agenda que ya hayas abierto y marca tomas sin conexión. Los cambios se sincronizan al reconectar. |
+| **Cuentas** | Accede con correo y contraseña. Cada cuenta tiene sus propios datos. Los códigos de emergencia permiten recuperar el acceso y el correo de recuperación es opcional. |
+| **Recordatorios** | Configura la antelación por tratamiento. Con Web Push habilitado, el navegador puede recibir avisos en segundo plano con un mensaje genérico. |
+| **Asistente opcional** | Con un modelo local de Ollama, consulta tus tomas y fuentes oficiales. El asistente accede en modo de solo lectura y muestra las fuentes de la respuesta. |
+
+> La app ayuda a seguir una pauta confirmada. Las decisiones sobre diagnóstico, prescripción y cambios de tratamiento corresponden a tu profesional sanitario.
+
+## Instalación y uso
+
+Si ya tienes acceso a una instancia, abre la dirección que te haya dado su administrador y añade la PWA desde el navegador. Si quieres montar la tuya, puedes arrancarla con Docker Compose y crear tu primera cuenta de administración. [Guía corta](docs/instalacion-rapida.md)
+
+## Stack técnico
+
+| Capa | Tecnologías y responsabilidades |
+| --- | --- |
+| **Cliente web** | React 19, Vite y React Router. TanStack Query gestiona el estado remoto y React Hook Form con Zod valida formularios. |
+| **PWA** | Workbox para el *service worker*, IndexedDB para la agenda y la cola de cambios y Web Crypto para el cifrado local. |
+| **API** | Python 3.13 con FastAPI, Pydantic y Uvicorn. Sesiones revocables, JWT en cookies `HttpOnly` y contraseñas con Argon2. |
+| **Persistencia** | PostgreSQL 16, SQLAlchemy asíncrono con asyncpg y migraciones Alembic. |
+| **Documentos** | Tesseract para OCR en español, Pillow y OpenCV para preprocesar imágenes y PDFium mediante `pypdfium2` para PDF. |
+| **Despliegue y CI** | Docker Compose y Nginx. GitHub Actions ejecuta Ruff, ESLint, pytest, Vitest y Playwright. |
+
+## Arquitectura
+
+```mermaid
+flowchart TD
+    PWA["Navegador · React y PWA"] --> Nginx["Nginx · PWA y /api en el mismo origen"]
+    Nginx --> API["FastAPI · API REST"]
+    API --> DB[("PostgreSQL · datos de cada cuenta")]
+    API --> OCR["Tesseract y PDFium · OCR local"]
+    API --> CIMA["CIMA/AEMPS · catálogo y documentos oficiales"]
+    API -.-> MCP["MCP interno · herramientas de solo lectura"]
+    API -.-> Ollama["Ollama · modelo opcional"]
+    Scheduler["Proceso de recordatorios"] --> DB
+    Scheduler -.-> Push["Web Push · avisos opcionales"]
 ```
 
-El despliegue Docker normal usa PostgreSQL. Los repositorios in-memory deben
-reservarse para tests. La vertical de tratamientos usa dominio sin frameworks,
-casos de uso sobre puertos separados y un Unit of Work con adaptadores in-memory
-y SQLAlchemy async. Otras areas conservan sus propios adaptadores; no se presenta
-todo el backend como una unica vertical de Clean Architecture.
+- **Frontend por funcionalidades.** `features/` agrupa pantallas, modelos, formularios y llamadas a la API. `shared/` concentra el cliente HTTP, IndexedDB y componentes comunes. Las rutas se cargan bajo demanda y los datos en caché se aíslan por cuenta.
+- **Dominio y casos de uso.** La parte del backend que gestiona tratamientos y dosis separa las reglas de negocio, los casos de uso y los adaptadores de persistencia. Un *Unit of Work* agrupa en una sola transacción la actualización de una pauta y la reconciliación de sus tomas.
+- **Sincronización offline.** Workbox guarda la interfaz y sus archivos estáticos. IndexedDB conserva un resumen cifrado de agenda y la cola de acciones. Los reintentos idempotentes evitan aplicar dos veces la misma acción.
+- **Procesos separados.** El backend sirve la API, MCP ofrece herramientas internas y el proceso de recordatorios gestiona entregas. PostgreSQL persiste los datos de la instancia y Nginx sirve la PWA y la API bajo el mismo origen.
 
-## Inicio rapido
+## Documentación
 
-Este bloque es para el PC local con el proyecto Compose `app-medica`, no para un
-servidor que convive con otras apps. El Compose base publica tambien FastAPI y
-PostgreSQL en loopback. En servidor usa proyecto/puerto propios, override que
-retire esas publicaciones y env privado generado alli, nunca copiado del PC.
+- [Instalación y uso](docs/instalacion-rapida.md)
+- [Configuración avanzada y funciones opcionales](docs/instalacion-y-pruebas.md)
+- [Arquitectura](docs/arquitectura.md) y [modelo de datos](docs/modelo-datos.md)
+- [Flujo de recetas y retención](docs/persistencia-recetas.md) y [contrato del asistente local](SPEC.md)
+- [Copias de seguridad y restauración](docs/operacion-y-recuperacion.md)
+- [Seguridad de cuentas](docs/security.md) y [privacidad de los datos](docs/privacy.md)
+- [Pruebas aisladas](docs/testing.md) y [controles de CI](docs/ci.md)
 
-1. Instala Git y Docker Desktop en modo Linux containers.
-2. En una instalacion nueva, copia `.env.example` como `.env` y sustituye
-   `POSTGRES_PASSWORD` y `JWT_SECRET` por valores aleatorios privados. No
-   sobrescribas un `.env` existente ni lo publiques. SMTP es necesario solo
-   para recuperacion por correo; sin el siguen disponibles codigos de emergencia.
-3. Construye las imágenes y arranca. El backend aplica las migraciones antes de servir.
+## Licencia y contribuciones
 
-```powershell
-docker compose --env-file .env build --pull postgres backend frontend
-docker compose --env-file .env up -d --wait --wait-timeout 240 postgres backend mcp frontend scheduler
-```
-
-4. Crea el primer administrador una sola vez. La contrasena se pide de forma
-   interactiva; guarda los codigos de recuperacion fuera del repositorio:
-
-```powershell
-$AdminEmail = Read-Host 'Correo del administrador'
-docker compose --env-file .env exec backend python -m app.cli create-admin --email $AdminEmail --display-name "Administrador"
-```
-
-5. Abre [http://localhost:8080](http://localhost:8080). Comprueba estado y esquema:
-
-```powershell
-docker compose --env-file .env ps
-docker compose --env-file .env exec backend alembic current
-Invoke-RestMethod http://localhost:8080/health/ready
-```
-
-La revision esperada es `20261019_0006`. Para parar conservando datos:
-`docker compose --env-file .env stop`. No uses `down -v` ni limpieza global.
-
-Ollama solo es necesario para el asistente: `OLLAMA_MODEL` debe corresponder a
-un modelo instalado y validado para el hardware, no descargar 8B automaticamente.
-Web Push requiere claves VAPID y permisos; sin ellas no hay avisos en segundo plano.
-Configura ambos con la guia; nunca guardes claves privadas en `VITE_*`.
-
-La guia completa, incluidos Tailscale, OCR, backups y pruebas, esta en [docs/instalacion-y-pruebas.md](docs/instalacion-y-pruebas.md).
-
-## Desarrollo y pruebas
-
-Suite completa, desde la raiz con Docker Desktop, Edge, Node y Ollama arrancados:
-
-```text
-py -3.12 scripts/verify.py --profile full --ollama-model lfm2.5-thinking:latest
-```
-
-Usa un modelo instalado; no modifica los env privados. Crea y limpia su propio
-proyecto Docker/PostgreSQL temporal. Instala primero `npm ci` en frontend.
-`--profile core` excluye explicitamente los E2E CIMA vivo/LLM; no es equivalente
-a la verificacion completa. Los E2E directos contra la app habitual se bloquean.
-Consulta [requisitos, informes y limites](docs/testing.md).
-
-Tests portables y servidor de desarrollo:
-
-```bat
-cd backend
-py -3.13 -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements-test.txt
-set "DATABASE_URL="
-pytest -q
-```
-
-```powershell
-cd frontend
-npm ci
-npm test
-npm run build
-npm run dev
-```
-
-La [política de contribuciones](CONTRIBUTING.md) describe el flujo por
-invitación previsto para la versión pública. La [Licencia X-04](LICENSE)
-establece los permisos de uso y distribución. Los avisos de dependencias y
-recursos incorporados están en [licencias de terceros](docs/licencias-terceros.md).
-
-El `set` del bloque backend es para CMD; en PowerShell usa
-`Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue`. Estas pruebas
-portables pueden omitir integraciones; no sustituyen el ejecutor completo.
-
-- API local: `http://localhost:8001`
-- Frontend Vite: `http://localhost:5173`
-- Aplicacion integrada: `http://localhost:8080`
-
-## Documentacion Operativa
-
-- [Instalacion local y pruebas manuales](docs/instalacion-y-pruebas.md)
-- [Arquitectura](docs/arquitectura.md)
-- [Modelo de datos y migraciones](docs/modelo-datos.md)
-- [Recetas, revision y retencion](docs/persistencia-recetas.md)
-- [Testing aislado, matriz y limites: checkpoint 12](docs/testing.md)
-- [CI y controles de calidad](docs/ci.md)
-- [Operacion, backups, restauracion y rotacion](docs/operacion-y-recuperacion.md)
-- [Seguridad de cuentas](docs/security.md)
-- [Privacidad, borrado y retencion](docs/privacy.md)
-- [Contrato del asistente local](SPEC.md)
-
-## Historial Y Decisiones
-
-[Roadmap y aprobaciones](docs/roadmap.md), [cierre del plan](docs/checkpoint-14-ci.md)
-y decisiones tecnicas en `docs/adr/`. Los informes `docs/checkpoint-*.md`, auditorias
-y material visual de `docs/assets/checkpoint-4/` conservan evidencias historicas:
-no son requisitos de instalacion ni se incluyen en las imagenes de runtime.
-Las menciones antiguas a fases pendientes o "sin push" describen su fecha original;
-el estado vigente de publicacion es el de la seccion Estado Actual.
-
-No se incluyen claves, credenciales, imagenes de recetas ni historiales de chat en el repositorio.
+App Farmacia se distribuye bajo la [Licencia X-04](LICENSE). Los avisos de dependencias y recursos están en [licencias de terceros](docs/licencias-terceros.md). Las propuestas de cambio se reciben por invitación y las fusiones las decide el propietario. [Política de contribuciones](CONTRIBUTING.md)

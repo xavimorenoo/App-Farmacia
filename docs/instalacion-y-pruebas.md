@@ -1,19 +1,14 @@
-# Instalacion Y Pruebas
+# Configuración avanzada y pruebas
 
-Esta guia describe una instalacion local en Windows. El PC ejecuta PostgreSQL, FastAPI, OCR, el scheduler y Ollama. Otros dispositivos acceden de forma privada mediante Tailscale.
+Esta guía está pensada para quien administra una instalación privada o mantiene el proyecto. Para entrar en una instancia existente o montar la básica con Docker, usa la [guía corta de instalación y uso](instalacion-rapida.md).
 
-Los checkpoints de desarrollo 0 a 14 estan completados y aprobados; su version
-final se integro en main el 2026-11-01. Consulta el estado y CI vigentes en
-[README](../README.md#estado-actual). La aceptacion de un servidor concreto,
-dispositivos fisicos y proteccion de backups sigue siendo una tarea operativa,
-no una reapertura del desarrollo. Esta guia es local: no aplicar su Compose base
-sin adaptar proyecto, publicaciones y secretos a un servidor compartido.
+El correo de recuperación, el asistente Ollama y Web Push son opcionales. Usa tus propios valores en el `.env` privado del servidor. Si compartes el equipo con otras aplicaciones, asigna un proyecto de Compose y puertos propios. Consulta las [versiones publicadas](https://github.com/xavimorenoo/App-Farmacia/releases) y los [controles de CI](ci.md).
 
 ## 1. Requisitos
 
 - Git.
 - Docker Desktop con Docker Compose v2.
-- Ollama para Windows.
+- Ollama, solo si vas a habilitar el asistente.
 - Tailscale si se accedera desde movil u otro PC.
 - Memoria suficiente para Windows, Docker y el modelo elegido. No se garantiza
   qwen3:8b con 8 GB fisicos totales; medir capacidad y latencia antes de instalarlo.
@@ -54,7 +49,7 @@ Usa el primer valor como `POSTGRES_PASSWORD` y el segundo como `JWT_SECRET` en `
 - `backend/.env`: solo se usa al ejecutar FastAPI directamente desde `backend`; copia `backend/.env.example` y usa la misma contrasena en `DATABASE_URL`.
 - `frontend/.env`: solo se usa con `npm run dev`; deja `VITE_API_BASE_URL=` vacio para usar el proxy de Vite.
 
-Valores necesarios en el `.env` raiz:
+Docker Compose lee estos ajustes de su archivo `.env`.
 
 - `POSTGRES_PASSWORD`: contrasena aleatoria larga de PostgreSQL.
 - `JWT_SECRET`: secreto aleatorio de al menos 32 caracteres. Cambiarlo invalida
@@ -63,9 +58,9 @@ Valores necesarios en el `.env` raiz:
 - `COOKIE_SECURE=false` para `localhost`; usa `true` con la URL HTTPS de Tailscale.
 - `REGISTRATION_ENABLED=true` mientras quieras permitir nuevas cuentas.
 - `FRONTEND_ORIGIN=http://localhost:8080` en Docker local.
-- `SMTP_*`: datos del proveedor de correo para recuperar contrasenas.
-- `OLLAMA_BASE_URL=http://host.docker.internal:11434` y `OLLAMA_MODEL=qwen3:8b`.
-- `VAPID_*`: claves generadas en el paso 4 para Web Push.
+- `SMTP_*` para habilitar el correo de recuperación.
+- `OLLAMA_BASE_URL` y `OLLAMA_MODEL` para el asistente local opcional.
+- `VAPID_*` para los avisos opcionales de Web Push.
 - `APP_PORT`, `POSTGRES_HOST_PORT` y `ADMINER_PORT`: puertos locales; normalmente `8080`, `5432` y `8081`.
 
 Si PostgreSQL ya tiene datos, no cambies solo `POSTGRES_PASSWORD` en `.env`: el volumen conserva la contrasena anterior. Cambiala primero de forma interactiva y despues actualiza `.env`:
@@ -80,20 +75,20 @@ Si es una instalacion nueva y aun no has arrancado PostgreSQL, basta con definir
 
 ### Configurar Recuperacion Por Correo
 
-El registro y el inicio de sesion utilizan el correo electronico. Para enviar codigos de restablecimiento configura SMTP en `.env`:
+El registro y el inicio de sesión utilizan el correo electrónico. Si quieres enviar códigos de restablecimiento, rellena `SMTP_*` en el `.env` privado del servidor. Este ejemplo usa un dominio ficticio y deja la contraseña vacía.
 
 ```text
-SMTP_HOST=smtp.gmail.com
+SMTP_HOST=smtp.example.com
 SMTP_PORT=587
-SMTP_USERNAME=tu-cuenta@gmail.com
-SMTP_PASSWORD=tu-contrasena-de-aplicacion
-SMTP_FROM_EMAIL=tu-cuenta@gmail.com
-SMTP_FROM_NAME=App Medica
+SMTP_USERNAME=tu-cuenta@example.com
+SMTP_PASSWORD=
+SMTP_FROM_EMAIL=tu-cuenta@example.com
+SMTP_FROM_NAME=App Farmacia
 SMTP_STARTTLS=true
 SMTP_USE_SSL=false
 ```
 
-Para Gmail activa la verificacion en dos pasos y crea una contrasena de aplicacion. No uses ni guardes la contrasena normal de la cuenta en el proyecto. Para otro proveedor, usa su host, puerto y politica TLS. Si SMTP queda vacio, el registro y el acceso siguen funcionando, pero la recuperacion por correo mostrara que el servidor no esta configurado; los codigos de emergencia continuan disponibles.
+Usa el servidor, puerto y modo TLS que indique tu proveedor y una credencial específica de envío. Guarda la credencial en el `.env` privado. Si dejas SMTP sin configurar, puedes recuperar la cuenta con los códigos de emergencia.
 
 ## 3. Instalar Ollama
 
@@ -113,23 +108,17 @@ La aplicacion de Ollama suele iniciar el servicio en `http://localhost:11434`. S
 ollama serve
 ```
 
-El modelo y las conversaciones no salen del PC. El historial del chat se mantiene unicamente en memoria del navegador mientras la pagina esta abierta.
+Configura `OLLAMA_BASE_URL` con una dirección privada que solo necesite alcanzar el backend y mantén la API de Ollama fuera de Internet. Para usarlo en modo local, selecciona un modelo descargado y desactiva las funciones de nube de Ollama. El historial del chat se mantiene en memoria del navegador mientras la página está abierta. [Configuración de Ollama](https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features)
 
 ## 4. Generar VAPID
 
-Construye una vez la imagen del backend:
+Con la instancia en marcha, genera en el servidor el par de claves para Web Push.
 
 ```powershell
-docker compose build backend
+docker compose --env-file .env exec backend python -m app.cli generate-vapid
 ```
 
-Genera una pareja VAPID sin escribir ficheros:
-
-```powershell
-docker compose run --rm --no-deps backend python -m app.cli generate-vapid
-```
-
-Copia las lineas `VAPID_PRIVATE_KEY` y `VAPID_PUBLIC_KEY` a `.env`. No publiques ni commits la clave privada. Configura tambien `VAPID_SUBJECT` con un correo administrativo valido.
+Copia `VAPID_PUBLIC_KEY` y `VAPID_PRIVATE_KEY` al `.env` privado de esa instancia. La clave privada debe permanecer en el servidor. Configura `VAPID_SUBJECT` con un correo de contacto administrativo usando el prefijo `mailto:`. [Estándar VAPID](https://www.rfc-editor.org/rfc/rfc8292)
 
 Ambas claves son necesarias. Sin ellas el frontend ofrece solo avisos locales
 con la app abierta. Tras cambiarlas, recrea backend/scheduler y desactiva/activa
@@ -360,27 +349,18 @@ No edites manualmente pautas o dosis en produccion. Adminer queda fuera del arra
 
 ## 9. Acceso Privado Con Tailscale
 
-1. Instala Tailscale en el PC y en cada dispositivo autorizado.
-2. Cambia en `.env`:
+1. Instala Tailscale en el servidor y en cada dispositivo autorizado. Con la app en marcha, ejecuta lo siguiente en el servidor. Si cambiaste `APP_PORT`, usa ese puerto.
 
-```text
-COOKIE_SECURE=true
-```
+   ```sh
+   tailscale serve --bg 8080
+   tailscale serve status
+   ```
 
-3. Reinicia los servicios:
+2. Copia la dirección HTTPS que muestra Tailscale a `FRONTEND_ORIGIN` en el `.env` del servidor. Usa solo el origen, sin una ruta al final. Configura `COOKIE_SECURE=true`.
 
-```powershell
-docker compose up -d
-```
+3. Aplica los cambios con `docker compose --env-file .env up -d` y abre esa dirección desde un dispositivo autorizado. La app seguirá pidiendo su propio usuario y contraseña.
 
-4. Publica el puerto solo dentro de la tailnet:
-
-```powershell
-tailscale serve --bg 8080
-tailscale serve status
-```
-
-Abre la URL HTTPS mostrada por Tailscale. La aplicacion sigue requiriendo su propio usuario y contrasena. El puerto Docker esta enlazado a `127.0.0.1`, por lo que no se publica directamente en la LAN.
+Tailscale Serve conecta a los dispositivos de tu red privada con el puerto de la PWA. Mantén PostgreSQL, FastAPI, MCP y Ollama accesibles solo desde el entorno privado del servidor. [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)
 
 ## 10. Instalar Y Actualizar La PWA
 
